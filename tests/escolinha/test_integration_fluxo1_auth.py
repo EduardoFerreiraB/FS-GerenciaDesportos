@@ -41,27 +41,26 @@ def test_integration_flow_auth(client, db):
         }
 
     # 3. Access matrix validation
-    # Admin and coordinator can list users, others cannot (PD-RT06-04)
-    for role in ["admin", "coord"]:
-        res = client.get("/users", headers=tokens[role]["headers"])
-        assert res.status_code == 200
+    # Only admin manages users; coordinator, professor and assistant get 403
+    res = client.get("/users", headers=tokens["admin"]["headers"])
+    assert res.status_code == 200
 
-    for role in ["prof", "assist"]:
+    for role in ["coord", "prof", "assist"]:
         res = client.get("/users", headers=tokens[role]["headers"])
         assert res.status_code == 403
 
-    # Coordinator can register professors or assistants, but not admins
+    # Admin can register users; coordinator cannot register anyone
     new_prof_username = get_unique_name("new_p")
     res = client.post(
         "/register",
         json={"username": new_prof_username, "password": "password123", "role": "professor"},
-        headers=tokens["coord"]["headers"]
+        headers=tokens["admin"]["headers"]
     )
     assert res.status_code == 201
 
     res = client.post(
         "/register",
-        json={"username": get_unique_name("new_adm"), "password": "password123", "role": "admin"},
+        json={"username": get_unique_name("new_p_coord"), "password": "password123", "role": "professor"},
         headers=tokens["coord"]["headers"]
     )
     assert res.status_code == 403

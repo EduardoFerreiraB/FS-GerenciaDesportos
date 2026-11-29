@@ -81,102 +81,58 @@ def test_usuario_com_troca_pendente_pode_trocar_senha_e_ver_me(client, db):
     assert resp_alunos.status_code == 200
 
 
-def test_coordenador_lista_usuarios(client, db):
-    _, _, headers_coord = _criar_usuario_e_logar(
-        client, db, "coord_list", "coordenador", must_change_password=False
-    )
-    _, _, headers_prof = _criar_usuario_e_logar(
-        client, db, "prof_list", "professor", must_change_password=False
-    )
-    _, _, headers_assist = _criar_usuario_e_logar(
-        client, db, "assist_list", "assistente", must_change_password=False
-    )
+def test_gestao_de_usuarios_exclusiva_do_admin(client, db):
+    """Listar, criar, alterar perfil e excluir usuários: só o administrador."""
+    _, _, headers_coord = _criar_usuario_e_logar(client, db, "coord_bloq", "coordenador")
+    _, _, headers_prof = _criar_usuario_e_logar(client, db, "prof_bloq", "professor")
+    _, _, headers_assist = _criar_usuario_e_logar(client, db, "assist_bloq", "assistente")
+    alvo, _, _ = _criar_usuario_e_logar(client, db, "alvo_bloq", "professor")
 
-    resp_coord = client.get("/users", headers=headers_coord)
-    assert resp_coord.status_code == 200
-    usernames = {u["username"] for u in resp_coord.json()}
-    assert {"coord_list", "prof_list", "assist_list"}.issubset(usernames)
+    for headers in (headers_coord, headers_prof, headers_assist):
+        assert client.get("/users", headers=headers).status_code == 403
+        assert (
+            client.post(
+                "/register",
+                json={"username": "novo_bloq", "password": "password123", "role": "professor"},
+                headers=headers,
+            ).status_code
+            == 403
+        )
+        assert (
+            client.put(
+                "/users/alvo_bloq/role", json={"role": "assistente"}, headers=headers
+            ).status_code
+            == 403
+        )
+        assert client.delete(f"/users/{alvo.id_usuario}", headers=headers).status_code == 403
 
-    assert client.get("/users", headers=headers_prof).status_code == 403
-    assert client.get("/users", headers=headers_assist).status_code == 403
-
-
-def test_coordenador_nao_promove_a_admin(client, db):
-    _, _, headers_coord = _criar_usuario_e_logar(
-        client, db, "coord_role", "coordenador", must_change_password=False
-    )
-    _criar_usuario_e_logar(client, db, "admin_alvo", "admin", must_change_password=False)
-    _criar_usuario_e_logar(client, db, "coord_alvo", "coordenador", must_change_password=False)
-    _criar_usuario_e_logar(client, db, "prof_alvo", "professor", must_change_password=False)
-
-    # Nao pode promover professor a admin ou coordenador
-    assert (
-        client.put("/users/prof_alvo/role", json={"role": "admin"}, headers=headers_coord).status_code
-        == 403
-    )
-    assert (
-        client.put(
-            "/users/prof_alvo/role", json={"role": "coordenador"}, headers=headers_coord
-        ).status_code
-        == 403
-    )
-
-    # Nao pode alterar perfil de admin nem de outro coordenador
-    assert (
-        client.put(
-            "/users/admin_alvo/role", json={"role": "professor"}, headers=headers_coord
-        ).status_code
-        == 403
-    )
-    assert (
-        client.put(
-            "/users/coord_alvo/role", json={"role": "professor"}, headers=headers_coord
-        ).status_code
-        == 403
-    )
-
-    # Pode alterar entre professor e assistente
-    resp_ok = client.put(
-        "/users/prof_alvo/role", json={"role": "assistente"}, headers=headers_coord
-    )
-    assert resp_ok.status_code == 200
-    assert resp_ok.json()["role"] == "assistente"
+    assert db.query(models.Usuario).filter(models.Usuario.username == "novo_bloq").first() is None
+    db.refresh(alvo)
+    assert alvo.role == "professor"
 
 
-def test_coordenador_cria_apenas_professor_e_assistente(client, db):
-    _, _, headers_coord = _criar_usuario_e_logar(
-        client, db, "coord_cria", "coordenador", must_change_password=False
-    )
+def test_admin_gerencia_todos_os_perfis(client, db):
+    _, _, headers_admin = _criar_usuario_e_logar(client, db, "admin_gestor", "admin")
 
-    resp_prof = client.post(
-        "/register",
-        json={"username": "novo_prof_coord", "password": "password123", "role": "professor"},
-        headers=headers_coord,
-    )
-    assert resp_prof.status_code == 201
-    assert resp_prof.json()["must_change_password"] is True
+    resp_lista = client.get("/users", headers=headers_admin)
+    assert resp_lista.status_code == 200
+    assert "admin_gestor" in {u["username"] for u in resp_lista.json()}
 
-    resp_assist = client.post(
-        "/register",
-        json={"username": "novo_assist_coord", "password": "password123", "role": "assistente"},
-        headers=headers_coord,
-    )
-    assert resp_assist.status_code == 201
-    assert resp_assist.json()["must_change_password"] is True
-
-    assert (
-        client.post(
+    for role in ("admin", "coordenador", "professor", "assistente"):
+        resp = client.post(
             "/register",
-            json={"username": "novo_admin_coord", "password": "password123", "role": "admin"},
-            headers=headers_coord,
-        ).status_code
-        == 403
+            json={"username": f"novo_{role}_admin", "password": "password123", "role": role},
+            headers=headers_admin,
+        )
+        assert resp.status_code == 201
+        assert resp.json()["role"] == role
+        assert resp.json()["must_change_password"] is True
+
+    resp_role = client.put(
+        "/users/novo_professor_admin/role", json={"role": "coordenador"}, headers=headers_admin
     )
-    assert (
-        client.post(
-            "/register",
-            json={"username": "novo_coord_coord", "password": "password123", "role": "coordenador"},
-            headers=headers_coord,
-        ).status_code
-        == 403
-    )
+    assert resp_role.status_code == 200
+    assert resp_role.json()["role"] == "coordenador"
+
+    alvo = db.query(models.Usuario).filter(models.Usuario.username == "novo_coordenador_admin").first()
+    assert client.delete(f"/users/{alvo.id_usuario}", headers=headers_admin).status_code == 204

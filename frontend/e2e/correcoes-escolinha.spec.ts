@@ -496,20 +496,18 @@ test.describe('Usuários (RT06)', () => {
     await request.delete(`${API_E2E}/users/${criado.id_usuario}`, { headers });
   });
 
-  test('DF-RT06-02 e PD-RT06-04: coordenador vê Usuários e só cria professor ou assistente', async ({
+  test('gestão de usuários é exclusiva do administrador: coordenador vê acesso restrito', async ({
     page,
   }) => {
     await authenticateDirectly(page, { username: 'coordenador', password: 'coord123' });
+
     await page.goto('/dashboard/usuarios');
+    await expect(page.getByText('Apenas administradores podem acessar a gestão de usuários.')).toBeVisible();
+    await expect(page.locator('tbody tr')).toHaveCount(0);
 
-    await expect(page.getByRole('heading', { name: 'Usuários' })).toBeVisible();
-    await expect(page.locator('tbody tr').first()).toBeVisible();
-
-    await page.getByRole('link', { name: 'Novo usuário' }).click();
-    await expect(page).toHaveURL(/\/dashboard\/usuarios\/novo/);
-
-    const opcoes = await page.getByLabel('Perfil de acesso').locator('option').allInnerTexts();
-    expect(opcoes).toEqual(['Professor', 'Assistente']);
+    await page.goto('/dashboard/usuarios/novo');
+    await expect(page.getByText('Apenas administradores podem cadastrar novos usuários.')).toBeVisible();
+    await expect(page.getByLabel('Perfil de acesso')).toHaveCount(0);
   });
 });
 

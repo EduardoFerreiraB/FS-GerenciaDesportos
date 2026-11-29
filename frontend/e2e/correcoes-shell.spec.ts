@@ -108,7 +108,8 @@ test.describe('vitrine de componentes', () => {
   });
 });
 
-test('coordenador vê o item Usuários no menu', async ({ page }) => {
+test('coordenador não vê o item Usuários no menu', async ({ page }) => {
   await loginAs(page, { username: 'coordenador', password: 'coord123' });
-  await expect(page.getByRole('link', { name: 'Usuários' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Competições' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Usuários' })).toHaveCount(0);
 });

@@ -45,14 +45,9 @@ const PERFIS: Record<string, { rotulo: string; tom: 'danger' | 'primary' | 'succ
   assistente: { rotulo: 'Assistente', tom: 'neutral' },
 };
 
-const OPCOES_PERFIL_ADMIN = [
+const OPCOES_PERFIL = [
   { valor: 'admin', rotulo: 'Administrador' },
   { valor: 'coordenador', rotulo: 'Coordenador' },
-  { valor: 'professor', rotulo: 'Professor' },
-  { valor: 'assistente', rotulo: 'Assistente' },
-];
-
-const OPCOES_PERFIL_COORDENADOR = [
   { valor: 'professor', rotulo: 'Professor' },
   { valor: 'assistente', rotulo: 'Assistente' },
 ];
@@ -60,7 +55,7 @@ const OPCOES_PERFIL_COORDENADOR = [
 export default function UsuariosPage() {
   const { user, isLoading: authLoading } = useAuth();
   const [searchTerm, setSearchTerm] = useState('');
-  const podeAcessar = user?.role === 'admin' || user?.role === 'coordenador';
+  const podeAcessar = user?.role === 'admin';
   useBreadcrumb([{ label: 'Dashboard', href: '/dashboard' }, { label: 'Usuários' }]);
 
   const { data: users, error, isLoading, mutate: recarregar } = useSWR(
@@ -120,23 +115,18 @@ export default function UsuariosPage() {
       <div className="space-y-6">
         <PageHeader title="Usuários" description="Gerencie os acessos do sistema." />
         <Alert tone="warning" title="Acesso restrito">
-          Apenas administradores e coordenadores podem acessar a gestão de usuários.
+          Apenas administradores podem acessar a gestão de usuários.
         </Alert>
       </div>
     );
   }
 
-  const opcoesPerfil = user?.role === 'admin' ? OPCOES_PERFIL_ADMIN : OPCOES_PERFIL_COORDENADOR;
 
   return (
     <div className="space-y-6">
       <PageHeader
         title="Usuários"
-        description={
-          user?.role === 'coordenador'
-            ? 'Visualize os usuários e gerencie acessos de professores e assistentes.'
-            : 'Gerencie os acessos e perfis de usuários do sistema.'
-        }
+        description="Gerencie os acessos e perfis de usuários do sistema."
         actions={
           <Button asChild leftIcon={<Plus className="size-4" />}>
             <Link href="/dashboard/usuarios/novo">Novo usuário</Link>
@@ -197,10 +187,7 @@ export default function UsuariosPage() {
               const ehPropriaConta =
                 Boolean(user?.username) &&
                 u.username.toLowerCase() === user!.username.toLowerCase();
-              const alvoEhSuperiorOuIgualCoord = u.role === 'admin' || u.role === 'coordenador';
-              const podeAlterar =
-                !ehPropriaConta &&
-                (user?.role === 'admin' || (user?.role === 'coordenador' && !alvoEhSuperiorOuIgualCoord));
+              const podeAlterar = !ehPropriaConta;
               const podeExcluir = podeAlterar;
 
               return (
@@ -272,7 +259,7 @@ export default function UsuariosPage() {
                   value={novoPerfil}
                   onChange={(e) => setNovoPerfil(e.target.value)}
                 >
-                  {opcoesPerfil.map((op) => (
+                  {OPCOES_PERFIL.map((op) => (
                     <option key={op.valor} value={op.valor}>
                       {op.rotulo}
                     </option>

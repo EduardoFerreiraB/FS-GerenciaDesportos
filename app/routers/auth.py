@@ -8,7 +8,7 @@ from security import (
     create_access_token,
     create_refresh_token,
     ACCESS_TOKEN_EXPIRE_MINUTES,
-    check_coordenador_role,
+    check_admin_role,
     get_password_hash,
     get_current_user
 )
@@ -107,7 +107,7 @@ def read_users(
     skip: int = 0, 
     limit: int = 100, 
     db: Session = Depends(get_db), 
-    current_user: models.Usuario = Depends(check_coordenador_role)
+    current_user: models.Usuario = Depends(check_admin_role)
 ):
     users = db.query(models.Usuario).offset(skip).limit(limit).all()
     return users
@@ -116,15 +116,8 @@ def read_users(
 def create_user(
     user: UsuarioCreate, 
     db: Session = Depends(get_db), 
-    current_user: models.Usuario = Depends(check_coordenador_role)
+    current_user: models.Usuario = Depends(check_admin_role)
 ):
-    # Coordinators can only create professors or assistants
-    if current_user.role == "coordenador" and user.role in ["admin", "coordenador"]:
-        raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN, 
-            detail="Acesso negado: Coordenadores só podem criar usuários de nível inferior (professor ou assistente)."
-        )
-
     db_user = db.query(models.Usuario).filter(models.Usuario.username == user.username).first()
     if db_user:
         raise HTTPException(status_code=400, detail="Nome de usuário já cadastrado.")
@@ -146,19 +139,12 @@ def update_user_role(
     username: str, 
     role_data: UsuarioUpdateRole, 
     db: Session = Depends(get_db), 
-    current_user: models.Usuario = Depends(check_coordenador_role)
+    current_user: models.Usuario = Depends(check_admin_role)
 ):
     db_user = db.query(models.Usuario).filter(models.Usuario.username == username).first()
     if not db_user:
         raise HTTPException(status_code=404, detail="Usuário não encontrado.")
     
-    if current_user.role == "coordenador":
-        if db_user.role in ["admin", "coordenador"] or role_data.role in ["admin", "coordenador"]:
-            raise HTTPException(
-                status_code=status.HTTP_403_FORBIDDEN, 
-                detail="Acesso negado: Coordenadores não podem alterar privilégios de administradores ou outros coordenadores."
-            )
-
     db_user.role = role_data.role
     db.commit()
     db.refresh(db_user)
@@ -168,7 +154,7 @@ def update_user_role(
 def delete_user(
     id_usuario: int,
     db: Session = Depends(get_db),
-    current_user: models.Usuario = Depends(check_coordenador_role)
+    current_user: models.Usuario = Depends(check_admin_role)
 ):
     if current_user.id_usuario == id_usuario:
         raise HTTPException(status_code=400, detail="Você não pode excluir sua própria conta.")
@@ -177,12 +163,6 @@ def delete_user(
     if not user_to_delete:
         raise HTTPException(status_code=404, detail="Usuário não encontrado.")
     
-    if current_user.role == "coordenador" and user_to_delete.role in ["admin", "coordenador"]:
-        raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN,
-            detail="Acesso negado: Coordenadores não podem excluir administradores ou outros coordenadores."
-        )
-
     try:
         db.delete(user_to_delete)
         db.commit()

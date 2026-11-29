@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect } from 'react';
+import React from 'react';
 import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import api from '@/lib/api';
@@ -19,28 +19,20 @@ export default function NovoUsuarioPage() {
     { label: 'Novo usuário' },
   ]);
 
-  const ehCoordenador = user?.role === 'coordenador';
-  const podeAcessar = user?.role === 'admin' || ehCoordenador;
+  const podeAcessar = user?.role === 'admin';
 
   const {
     register,
     handleSubmit,
-    setValue,
     formState: { errors, isSubmitting },
   } = useForm({
     mode: 'onChange',
     defaultValues: {
       username: '',
       password: '',
-      role: ehCoordenador ? 'professor' : 'coordenador',
+      role: 'coordenador',
     },
   });
-
-  useEffect(() => {
-    if (ehCoordenador) {
-      setValue('role', 'professor');
-    }
-  }, [ehCoordenador, setValue]);
 
   const onSubmit = async (data: any) => {
     try {
@@ -59,7 +51,7 @@ export default function NovoUsuarioPage() {
       <div className="space-y-6">
         <PageHeader title="Novo usuário" description="Cadastro de contas do sistema." />
         <Alert tone="warning" title="Acesso restrito">
-          Apenas administradores e coordenadores podem cadastrar novos usuários.
+          Apenas administradores podem cadastrar novos usuários.
         </Alert>
       </div>
     );
@@ -69,11 +61,7 @@ export default function NovoUsuarioPage() {
     <div>
       <PageHeader
         title="Novo usuário"
-        description={
-          ehCoordenador
-            ? 'Crie contas de acesso para professores ou assistentes.'
-            : 'Crie contas administrativas, de coordenação ou de apoio.'
-        }
+        description="Crie contas administrativas, de coordenação ou de apoio."
       />
       <form onSubmit={handleSubmit(onSubmit)} className="max-w-2xl">
         <Card>
@@ -81,7 +69,7 @@ export default function NovoUsuarioPage() {
             <Field label="Nome de usuário" htmlFor="username" required error={errors.username?.message as string}>
               <Input
                 id="username"
-                placeholder={ehCoordenador ? 'Ex: assistente.maria' : 'Ex: coordenador.joao'}
+                placeholder="Ex: coordenador.joao"
                 {...register('username', { required: 'Obrigatório' })}
               />
             </Field>
@@ -97,26 +85,13 @@ export default function NovoUsuarioPage() {
               label="Perfil de acesso"
               htmlFor="role"
               required
-              hint={
-                ehCoordenador
-                  ? 'Coordenadores podem cadastrar usuários com perfil Professor ou Assistente.'
-                  : 'Professores com cadastro docente completo também podem ser criados na tela de Professores.'
-              }
+              hint="Professores com cadastro docente completo também podem ser criados na tela de Professores."
             >
               <Select id="role" {...register('role', { required: true })}>
-                {ehCoordenador ? (
-                  <>
-                    <option value="professor">Professor</option>
-                    <option value="assistente">Assistente</option>
-                  </>
-                ) : (
-                  <>
-                    <option value="coordenador">Coordenador</option>
-                    <option value="admin">Administrador</option>
-                    <option value="professor">Professor</option>
-                    <option value="assistente">Assistente</option>
-                  </>
-                )}
+                <option value="coordenador">Coordenador</option>
+                <option value="admin">Administrador</option>
+                <option value="professor">Professor</option>
+                <option value="assistente">Assistente</option>
               </Select>
             </Field>
           </CardBody>
