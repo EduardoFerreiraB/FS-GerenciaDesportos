@@ -7,7 +7,7 @@
 # Serializa com flock (e2e.lock) e sobe/derruba backend (8001) e frontend (3001) sozinho.
 set -u
 RAIZ="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
-LOCK="$RAIZ/.superpowers/sdd/2026-10-19-redesign-frontend/e2e.lock"
+LOCK="${TMPDIR:-/tmp}/capturar-visual-e2e.lock"
 mkdir -p "$(dirname "$LOCK")"
 exec 9>"$LOCK"
 flock 9

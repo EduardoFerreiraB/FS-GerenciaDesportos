@@ -12,7 +12,7 @@ import { resolve } from 'node:path';
 
 const API = process.env.API_URL || 'http://127.0.0.1:8001';
 const WEB = process.env.WEB_URL || 'http://127.0.0.1:3001';
-const saida = resolve(process.argv[2] || '../docs/design/antes');
+const saida = resolve(process.argv[2] || '../Documents/design/antes');
 const filtros = (process.argv[3] || '').split(',').map((f) => f.trim()).filter(Boolean);
 mkdirSync(saida, { recursive: true });
 

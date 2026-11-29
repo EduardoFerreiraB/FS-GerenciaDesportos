@@ -58,7 +58,10 @@ frontend/             Next.js
 ├── src/app/          Páginas (dashboard/, publico/, login/)
 └── e2e/              Testes Playwright
 tests/                Testes do backend
-docs/                 Deploy, migrações, design e roteiros de teste
+├── escolinha/        Alunos, turmas, matrículas, autenticação
+├── competicoes/      Domínio de eventos e competições
+└── migracoes/        Migrações do Alembic
+Documents/            Deploy, migrações, design, roteiros de teste e documentos acadêmicos
 ```
 
 ---
@@ -95,7 +98,7 @@ docs/                 Deploy, migrações, design e roteiros de teste
    ```bash
    alembic upgrade head
    ```
-   O schema é versionado exclusivamente pelo Alembic; nem a API nem os scripts criam tabelas sozinhos. Detalhes em [`docs/database-migrations.md`](docs/database-migrations.md).
+   O schema é versionado exclusivamente pelo Alembic; nem a API nem os scripts criam tabelas sozinhos. Detalhes em [`Documents/database-migrations.md`](Documents/database-migrations.md).
 
 5. **Crie o usuário administrador:**
    ```bash
@@ -137,22 +140,6 @@ A pipeline do GitHub Actions roda os testes do backend e o typecheck + build do 
 
 ---
 
-## 🐳 Docker Compose
-
-O `docker-compose.yml` não contém credenciais; ele lê as variáveis abaixo do ambiente ou de um `.env` (não versionado):
-
-* `MYSQL_DATABASE`, `MYSQL_USER`, `MYSQL_PASSWORD`, `MYSQL_ROOT_PASSWORD`
-* `SECRET_KEY`
-
-```bash
-docker compose run --rm web alembic upgrade head   # uma vez, antes de subir
-docker compose up
-```
-
-A API fica em http://localhost:8000 e o MySQL em `localhost:3307`.
-
----
-
 ## ☁️ Deploy
 
-Backend no **Render** (via `Dockerfile`) e frontend na **Vercel** (pasta `frontend`). O passo a passo está em [`docs/deploy.md`](docs/deploy.md). Em cada release, rode `alembic upgrade head` antes de liberar a nova versão da API.
+Backend no **Render** (runtime Python, configurado em `render.yaml`) e frontend na **Vercel** (pasta `frontend`). O passo a passo está em [`Documents/deploy.md`](Documents/deploy.md). Em cada release, rode `alembic upgrade head` antes de liberar a nova versão da API.
