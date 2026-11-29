@@ -4,7 +4,7 @@
 | --- | --- |
 | Roteiro | RT11 – Equipes e elencos |
 | Versão | V2.0.0 (novo) |
-| Execução |  |
+| Execução | Ian Carlo de Lima Pedroso |
 | Data de execução | 16/11/2026 |
 | Ambiente | Local — frontend `http://localhost:3000`, API `http://localhost:8000`, MySQL de desenvolvimento |
 | Versão do sistema | branch `frontend/redesign`, commit `b10ab55` |

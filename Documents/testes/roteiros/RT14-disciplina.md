@@ -4,7 +4,7 @@
 | --- | --- |
 | Roteiro | RT14 – Disciplina: cartões, suspensões automáticas e manuais, cumprimento e revisão |
 | Versão | V2.0.0 (novo) |
-| Execução |  |
+| Execução | João Pedro |
 | Data de execução | 23/11/2026 — **CONCLUÍDO** |
 | Ambiente | Local — frontend `http://localhost:3000`, API `http://localhost:8000`, MySQL de desenvolvimento |
 | Versão do sistema | branch `frontend/redesign`, commit `b10ab55` |

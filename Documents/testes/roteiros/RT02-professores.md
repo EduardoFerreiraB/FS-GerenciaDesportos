@@ -4,7 +4,7 @@
 | --- | --- |
 | Roteiro | RT02 – Professores |
 | Versão | V2.0.0 (revisão da V1.0.0 de 20/02/2026 para o novo frontend) |
-| Execução |  |
+| Execução | Yure Jubé |
 | Data de execução | 16/11/2026 |
 | Ambiente | Local — frontend `http://localhost:3000`, API `http://localhost:8000`, MySQL de desenvolvimento |
 | Versão do sistema | branch `frontend/redesign`, commit `b10ab55` |

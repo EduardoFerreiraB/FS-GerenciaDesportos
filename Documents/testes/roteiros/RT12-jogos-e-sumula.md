@@ -4,7 +4,7 @@
 | --- | --- |
 | Roteiro | RT12 – Jogos e súmula |
 | Versão | V2.0.0 (novo) |
-| Execução |  |
+| Execução | Ian Carlo de Lima Pedroso |
 | Data de execução | 16/11/2026 (casos 001–004) e 23/11/2026 (casos 005–011) — **CONCLUÍDO** |
 | Ambiente | Local — frontend `http://localhost:3000`, API `http://localhost:8000`, MySQL de desenvolvimento |
 | Versão do sistema | branch `frontend/redesign`, commit `b10ab55` |

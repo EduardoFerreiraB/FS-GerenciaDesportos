@@ -4,7 +4,7 @@
 | --- | --- |
 | Roteiro | RT08 – Login e Estrutura |
 | Versão | V2.0.0 (novo) |
-| Execução |  |
+| Execução | Ian Carlo de Lima Pedroso |
 | Data de execução | 16/11/2026 (casos 001–009 antes da pausa por limite de uso; 010–013 na retomada) |
 | Ambiente | Local — frontend `http://localhost:3000`, API `http://localhost:8000`, MySQL de desenvolvimento |
 | Versão do sistema | branch `frontend/redesign`, commit `b10ab55` |

@@ -4,7 +4,7 @@
 | --- | --- |
 | Roteiro | RT07 – Dashboard |
 | Versão | V2.0.0 (revisão da V1.0.0 de 20/02/2026 para o novo frontend) |
-| Execução |  |
+| Execução | Ian Carlo de Lima Pedroso |
 | Data de execução | 16/11/2026 |
 | Ambiente | Local — frontend `http://localhost:3000`, API `http://localhost:8000`, MySQL de desenvolvimento |
 | Versão do sistema | branch `frontend/redesign`, commit `b10ab55` |
