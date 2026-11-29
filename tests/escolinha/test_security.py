@@ -14,7 +14,6 @@ from security import (
     check_admin_role,
     check_coordenador_role,
     check_professor_role,
-    check_assistente_role,
     create_refresh_token,
     get_current_active_user
 )
@@ -84,7 +83,6 @@ async def test_check_roles():
     admin = models.Usuario(username="admin", role="admin")
     coord = models.Usuario(username="coord", role="coordenador")
     prof = models.Usuario(username="prof", role="professor")
-    assist = models.Usuario(username="assist", role="assistente")
 
     # Admin checks
     assert await check_admin_role(admin) == admin
@@ -103,17 +101,6 @@ async def test_check_roles():
     assert await check_professor_role(admin) == admin
     assert await check_professor_role(coord) == coord
     assert await check_professor_role(prof) == prof
-    with pytest.raises(HTTPException) as exc_info:
-        await check_professor_role(assist)
-    assert exc_info.value.status_code == 403
-
-    # Assistente checks
-    assert await check_assistente_role(admin) == admin
-    assert await check_assistente_role(coord) == coord
-    assert await check_assistente_role(assist) == assist
-    with pytest.raises(HTTPException) as exc_info:
-        await check_assistente_role(prof)
-    assert exc_info.value.status_code == 403
 
 def test_create_refresh_token_and_cleanup(db):
     user = models.Usuario(username="refresh_user", password_hash="hash", role="professor")

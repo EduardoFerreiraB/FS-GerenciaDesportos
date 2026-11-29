@@ -13,24 +13,21 @@ def test_integration_flow_auth(client, db):
     u_admin = get_unique_name("admin")
     u_coord = get_unique_name("coord")
     u_prof = get_unique_name("prof")
-    u_assist = get_unique_name("assist")
 
     # Add users to database directly
     pwd_hash = get_password_hash("password123")
     user_admin = models.Usuario(username=u_admin, password_hash=pwd_hash, role="admin", must_change_password=False)
     user_coord = models.Usuario(username=u_coord, password_hash=pwd_hash, role="coordenador", must_change_password=False)
     user_prof = models.Usuario(username=u_prof, password_hash=pwd_hash, role="professor", must_change_password=False)
-    user_assist = models.Usuario(username=u_assist, password_hash=pwd_hash, role="assistente", must_change_password=False)
 
     db.add(user_admin)
     db.add(user_coord)
     db.add(user_prof)
-    db.add(user_assist)
     db.commit()
 
     # 2. Login to obtain access and refresh tokens
     tokens = {}
-    for role, username in [("admin", u_admin), ("coord", u_coord), ("prof", u_prof), ("assist", u_assist)]:
+    for role, username in [("admin", u_admin), ("coord", u_coord), ("prof", u_prof)]:
         res = client.post("/token", data={"username": username, "password": "password123"})
         assert res.status_code == 200
         data = res.json()
@@ -41,11 +38,11 @@ def test_integration_flow_auth(client, db):
         }
 
     # 3. Access matrix validation
-    # Only admin manages users; coordinator, professor and assistant get 403
+    # Only admin manages users; coordinator and professor get 403
     res = client.get("/users", headers=tokens["admin"]["headers"])
     assert res.status_code == 200
 
-    for role in ["coord", "prof", "assist"]:
+    for role in ["coord", "prof"]:
         res = client.get("/users", headers=tokens[role]["headers"])
         assert res.status_code == 403
 
@@ -65,7 +62,7 @@ def test_integration_flow_auth(client, db):
     )
     assert res.status_code == 403
 
-    # Professor/Assistente cannot register anyone
+    # Professor cannot register anyone
     res = client.post(
         "/register",
         json={"username": get_unique_name("new_p2"), "password": "password123", "role": "professor"},

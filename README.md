@@ -13,7 +13,7 @@ Sistema web para gestão de programas esportivos: alunos, professores, turmas, m
 * **Modalidades e turmas** — turmas vinculadas a uma modalidade, com professor, categoria de idade, dias da semana e horários.
 * **Matrículas** — vínculo entre aluno e turma.
 * **Frequência** — registro de presenças por turma.
-* **Usuários e perfis** — `admin`, `coordenador`, `professor` e `assistente`, com autenticação JWT.
+* **Usuários e perfis** — `admin`, `coordenador` e `professor`, com autenticação JWT.
 * **Dashboard** — visão geral com indicadores do programa.
 
 ### Eventos e competições

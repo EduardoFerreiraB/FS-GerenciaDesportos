@@ -33,6 +33,7 @@ REVISAO_ANTERIOR = "20261015_0100"
 REVISAO_CONSOLIDACAO = "20261015_0200"
 REVISAO_FATIA2 = "20261015_0300"
 REVISAO_FATIA3 = "20261015_0400"
+REVISAO_SEM_ASSISTENTE = "20261129_0100"
 
 
 @dataclass
@@ -147,7 +148,7 @@ def cabecalhos_por_papel(db, usuario) -> Callable[[str | None], dict[str, str]]:
     from security import create_access_token
 
     usuarios = {"coordenador": usuario}
-    for papel in ("admin", "professor", "assistente"):
+    for papel in ("admin", "professor"):
         usuarios[papel] = Usuario(
             username=f"teste-{papel}", password_hash="hash-nao-utilizado",
             role=papel, must_change_password=False,

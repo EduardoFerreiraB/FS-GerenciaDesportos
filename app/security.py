@@ -90,11 +90,6 @@ async def check_professor_role(current_user: models.Usuario = Depends(get_curren
         raise HTTPException(status_code=403, detail="Acesso negado: Requer privilégios de Professor, Coordenador ou Administrador")
     return current_user
 
-async def check_assistente_role(current_user: models.Usuario = Depends(get_current_active_user)):
-    if current_user.role not in ["admin", "coordenador", "assistente"]:
-        raise HTTPException(status_code=403, detail="Acesso negado: Requer privilégios de Assistente, Coordenador ou Administrador")
-    return current_user
-
 def create_refresh_token(db: Session, id_usuario: int) -> str:
     token_str = str(uuid.uuid4())
     expires_at = datetime.utcnow() + timedelta(days=7)

@@ -127,13 +127,13 @@ def test_auth_routes(client, db):
     # 4. Atualizar role de usuário
     res = client.put(
         "/users/new_user/role",
-        json={"role": "assistente"},
+        json={"role": "coordenador"},
         headers=admin_headers
     )
     assert res.status_code == 200
     
     # 5. Alterar senha
-    headers_user = get_auth_headers(client, db, "assistente", "new_user")
+    headers_user = get_auth_headers(client, db, "coordenador", "new_user")
     res = client.post(
         "/change-password",
         json={"old_password": "password123", "new_password": "newpassword123", "confirm_password": "newpassword123"},
@@ -166,7 +166,7 @@ def test_auth_routes(client, db):
     res = client.delete("/users/99999", headers=admin_headers)
     assert res.status_code == 404
     
-    res = client.put("/users/nonexistent/role", json={"role": "assistente"}, headers=admin_headers)
+    res = client.put("/users/nonexistent/role", json={"role": "coordenador"}, headers=admin_headers)
     assert res.status_code == 404
 
 # ==================== TESTS: LOCAIS, ARBITROS, MODALIDADES ====================

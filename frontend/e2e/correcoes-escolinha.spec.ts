@@ -468,10 +468,10 @@ test.describe('Usuários (RT06)', () => {
   }) => {
     const headers = await obterHeaders(request);
     const suf = Date.now();
-    const username = `assist.rt06.${suf}`;
+    const username = `prof.rt06.${suf}`;
     const resUser = await request.post(`${API_E2E}/register`, {
       headers,
-      data: { username, password: 'user123', role: 'assistente' },
+      data: { username, password: 'user123', role: 'professor' },
     });
     expect(resUser.ok()).toBeTruthy();
     const criado = await resUser.json();

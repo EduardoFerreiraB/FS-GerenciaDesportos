@@ -7,7 +7,6 @@ class RoleEnum(str, Enum):
     admin = "admin"
     coordenador = "coordenador"
     professor = "professor"
-    assistente = "assistente"
 
 class TipoParticipanteEnum(str, Enum):
     Aluno = "Aluno"

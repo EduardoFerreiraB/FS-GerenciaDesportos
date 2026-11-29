@@ -91,7 +91,6 @@ export default function NovoUsuarioPage() {
                 <option value="coordenador">Coordenador</option>
                 <option value="admin">Administrador</option>
                 <option value="professor">Professor</option>
-                <option value="assistente">Assistente</option>
               </Select>
             </Field>
           </CardBody>

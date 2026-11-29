@@ -42,14 +42,12 @@ const PERFIS: Record<string, { rotulo: string; tom: 'danger' | 'primary' | 'succ
   admin: { rotulo: 'Administrador', tom: 'danger' },
   coordenador: { rotulo: 'Coordenador', tom: 'primary' },
   professor: { rotulo: 'Professor', tom: 'success' },
-  assistente: { rotulo: 'Assistente', tom: 'neutral' },
 };
 
 const OPCOES_PERFIL = [
   { valor: 'admin', rotulo: 'Administrador' },
   { valor: 'coordenador', rotulo: 'Coordenador' },
   { valor: 'professor', rotulo: 'Professor' },
-  { valor: 'assistente', rotulo: 'Assistente' },
 ];
 
 export default function UsuariosPage() {

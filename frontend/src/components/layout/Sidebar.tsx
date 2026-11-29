@@ -37,12 +37,12 @@ const GRUPOS: GrupoMenu[] = [
   {
     rotulo: 'Escolinha',
     itens: [
-      { icon: LayoutDashboard, label: 'Dashboard', href: '/dashboard', roles: ['admin', 'coordenador', 'professor', 'assistente'] },
-      { icon: Users, label: 'Alunos', href: '/dashboard/alunos', roles: ['admin', 'coordenador', 'professor', 'assistente'] },
+      { icon: LayoutDashboard, label: 'Dashboard', href: '/dashboard', roles: ['admin', 'coordenador', 'professor'] },
+      { icon: Users, label: 'Alunos', href: '/dashboard/alunos', roles: ['admin', 'coordenador', 'professor'] },
       { icon: UserCheck, label: 'Professores', href: '/dashboard/professores', roles: ['admin', 'coordenador'] },
       { icon: GraduationCap, label: 'Turmas', href: '/dashboard/turmas', roles: ['admin', 'coordenador', 'professor'] },
       { icon: Dumbbell, label: 'Modalidades', href: '/dashboard/modalidades', roles: ['admin', 'coordenador'] },
-      { icon: ClipboardList, label: 'Matrículas', href: '/dashboard/matriculas', roles: ['admin', 'coordenador', 'assistente'] },
+      { icon: ClipboardList, label: 'Matrículas', href: '/dashboard/matriculas', roles: ['admin', 'coordenador'] },
     ],
   },
   {

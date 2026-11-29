@@ -85,10 +85,9 @@ def test_gestao_de_usuarios_exclusiva_do_admin(client, db):
     """Listar, criar, alterar perfil e excluir usuários: só o administrador."""
     _, _, headers_coord = _criar_usuario_e_logar(client, db, "coord_bloq", "coordenador")
     _, _, headers_prof = _criar_usuario_e_logar(client, db, "prof_bloq", "professor")
-    _, _, headers_assist = _criar_usuario_e_logar(client, db, "assist_bloq", "assistente")
     alvo, _, _ = _criar_usuario_e_logar(client, db, "alvo_bloq", "professor")
 
-    for headers in (headers_coord, headers_prof, headers_assist):
+    for headers in (headers_coord, headers_prof):
         assert client.get("/users", headers=headers).status_code == 403
         assert (
             client.post(
@@ -100,7 +99,7 @@ def test_gestao_de_usuarios_exclusiva_do_admin(client, db):
         )
         assert (
             client.put(
-                "/users/alvo_bloq/role", json={"role": "assistente"}, headers=headers
+                "/users/alvo_bloq/role", json={"role": "coordenador"}, headers=headers
             ).status_code
             == 403
         )
@@ -118,7 +117,7 @@ def test_admin_gerencia_todos_os_perfis(client, db):
     assert resp_lista.status_code == 200
     assert "admin_gestor" in {u["username"] for u in resp_lista.json()}
 
-    for role in ("admin", "coordenador", "professor", "assistente"):
+    for role in ("admin", "coordenador", "professor"):
         resp = client.post(
             "/register",
             json={"username": f"novo_{role}_admin", "password": "password123", "role": role},
@@ -136,3 +135,19 @@ def test_admin_gerencia_todos_os_perfis(client, db):
 
     alvo = db.query(models.Usuario).filter(models.Usuario.username == "novo_coordenador_admin").first()
     assert client.delete(f"/users/{alvo.id_usuario}", headers=headers_admin).status_code == 204
+
+
+def test_perfil_assistente_nao_existe_mais(client, db):
+    _, _, headers_admin = _criar_usuario_e_logar(client, db, "admin_sem_assist", "admin")
+    alvo, _, _ = _criar_usuario_e_logar(client, db, "alvo_sem_assist", "professor")
+
+    resp = client.post(
+        "/register",
+        json={"username": "novo_assist", "password": "password123", "role": "assistente"},
+        headers=headers_admin,
+    )
+    assert resp.status_code == 422
+    resp = client.put("/users/alvo_sem_assist/role", json={"role": "assistente"}, headers=headers_admin)
+    assert resp.status_code == 422
+    db.refresh(alvo)
+    assert alvo.role == "professor"

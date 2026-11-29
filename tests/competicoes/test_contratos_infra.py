@@ -377,7 +377,7 @@ def rota_fixture_usuario():
 
 @pytest.mark.parametrize("papel,esperado", [
     (None, 401), ("admin", 200), ("coordenador", 200),
-    ("professor", 200), ("assistente", 200),
+    ("professor", 200),
 ])
 def test_fixtures_autenticam_por_papel_na_mesma_sessao_sqlite(
     client, db, usuario, cabecalhos_por_papel, rota_fixture_usuario, papel, esperado,

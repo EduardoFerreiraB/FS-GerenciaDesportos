@@ -593,9 +593,9 @@ def test_api_agendar_partida_como_coordenador(client, cabecalhos_por_papel, part
     assert res["local"] == "Campo Sul"
 
 
-def test_api_agendar_partida_permissao_negada_para_assistente(client, cabecalhos_por_papel, partida_grupo):
+def test_api_agendar_partida_permissao_negada_para_professor(client, cabecalhos_por_papel, partida_grupo):
     """PATCH /competicoes/partidas/{id}/agendamento deve recusar com 403 se não for coordenador/admin."""
-    headers = cabecalhos_por_papel("assistente")
+    headers = cabecalhos_por_papel("professor")
     resp = client.patch(
         f"/competicoes/partidas/{partida_grupo.id_partida}/agendamento",
         headers=headers,
