@@ -7,7 +7,7 @@ import os
 from unittest.mock import MagicMock
 
 # Adiciona o diretório 'app' ao PYTHONPATH
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'app')))
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'app')))
 
 import models
 from database import Base, get_db
