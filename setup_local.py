@@ -72,7 +72,8 @@ ACCESS_TOKEN_EXPIRE_MINUTES=480
 
 def create_admin():
     print("\n--- 4. Criando Usuário Administrador ---")
-    print("Isso também criará as tabelas no banco de dados automaticamente.")
+    print("Atenção: as tabelas ainda não existem. Se esta etapa falhar, rode")
+    print("'alembic -x descartar_competicoes_teste=sim upgrade head' e depois 'python create_admin.py'.")
     os.system(f"{sys.executable} create_admin.py")
 
 if __name__ == "__main__":

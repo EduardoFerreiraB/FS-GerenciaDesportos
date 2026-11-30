@@ -1,0 +1,248 @@
+<testsuites id="" name="" tests="100" failures="0" skipped="0" errors="0" time="167.18260800000002">
+<testsuite name="classificacao.spec.ts" timestamp="2026-11-30T03:35:11.253Z" hostname="chromium" tests="4" failures="0" skipped="0" time="4.283" errors="0">
+<testcase name="Classificação e Chaveamento Eliminatório › visualiza aba Classificação em pontos corridos com cabeçalhos e dados computados" classname="classificacao.spec.ts" time="2.198">
+</testcase>
+<testcase name="Classificação e Chaveamento Eliminatório › exibe banner de empate persistente quando houver empates não resolvidos" classname="classificacao.spec.ts" time="0.687">
+</testcase>
+<testcase name="Classificação e Chaveamento Eliminatório › visualiza chaveamento eliminatório (bracket) com fases, duelos e destaques" classname="classificacao.spec.ts" time="0.792">
+</testcase>
+<testcase name="Classificação e Chaveamento Eliminatório › na aba Classificação de campeonato MATA_MATA, orienta ir para a aba Jogos" classname="classificacao.spec.ts" time="0.606">
+</testcase>
+</testsuite>
+<testsuite name="correcoes-alunos.spec.ts" timestamp="2026-11-30T03:35:11.253Z" hostname="chromium" tests="5" failures="0" skipped="0" time="9.464" errors="0">
+<testcase name="botão do topo diz &quot;Novo aluno&quot; e não &quot;Nova matrícula&quot;" classname="correcoes-alunos.spec.ts" time="1.151">
+</testcase>
+<testcase name="turma e documentos são validados como obrigatórios antes do envio" classname="correcoes-alunos.spec.ts" time="1.779">
+</testcase>
+<testcase name="telefone formatado (62) 99999-1234 no formulário e na lista, foto ou iniciais e URL da API sem localhost:8000 fixo" classname="correcoes-alunos.spec.ts" time="1.442">
+</testcase>
+<testcase name="edição mostra e salva turmas, permite cancelar matrícula, remove foto e apaga campo opcional" classname="correcoes-alunos.spec.ts" time="3.507">
+</testcase>
+<testcase name="diálogo de exclusão mostra matrículas e presenças e excluir com busca ativa mantém lista consistente" classname="correcoes-alunos.spec.ts" time="1.585">
+</testcase>
+</testsuite>
+<testsuite name="correcoes-classificacao.spec.ts" timestamp="2026-11-30T03:35:11.253Z" hostname="chromium" tests="7" failures="0" skipped="0" time="12.647" errors="0">
+<testcase name="classificação, configuração e ciclo › configuração mostra e salva a ordem dos desempates e os jogos de suspensão" classname="correcoes-classificacao.spec.ts" time="1.796">
+</testcase>
+<testcase name="classificação, configuração e ciclo › pontos corridos: mensagem sem chaveamento e tabela sem zona; aba no endereço" classname="correcoes-classificacao.spec.ts" time="1.831">
+</testcase>
+<testcase name="classificação, configuração e ciclo › decisão mostra responsável e as linhas decididas têm marca" classname="correcoes-classificacao.spec.ts" time="1.519">
+</testcase>
+<testcase name="classificação, configuração e ciclo › finalizar pede confirmação, reabrir mostra sucesso e a visão geral mostra o campeão" classname="correcoes-classificacao.spec.ts" time="2.399">
+</testcase>
+<testcase name="classificação, configuração e ciclo › tabela de grupo mostra todas as colunas sem rolagem em 1440 px" classname="correcoes-classificacao.spec.ts" time="1.286">
+</testcase>
+<testcase name="classificação, configuração e ciclo › card Artilheiro mostra os empatados" classname="correcoes-classificacao.spec.ts" time="1.344">
+</testcase>
+<testcase name="classificação, configuração e ciclo › editar competição e edição; nome repetido aparece abaixo do campo" classname="correcoes-classificacao.spec.ts" time="2.472">
+</testcase>
+</testsuite>
+<testsuite name="correcoes-disciplina.spec.ts" timestamp="2026-11-30T03:35:11.253Z" hostname="chromium" tests="1" failures="0" skipped="0" time="3.272" errors="0">
+<testcase name="Correções de Disciplina (RT14 - parte independente) › DF-RT14-01 (sem Jogo undefined), DF-RT14-03 (toasts de sucesso) e DF-RT14-04 (artilharia compartilhada)" classname="correcoes-disciplina.spec.ts" time="3.272">
+</testcase>
+</testsuite>
+<testsuite name="correcoes-elencos.spec.ts" timestamp="2026-11-30T03:35:11.253Z" hostname="chromium" tests="4" failures="0" skipped="0" time="6.482" errors="0">
+<testcase name="Correções de Equipes e Elencos (RT11) › DF-RT11-01: inativar integrante pede confirmação e permite reativar" classname="correcoes-elencos.spec.ts" time="2.112">
+</testcase>
+<testcase name="Correções de Equipes e Elencos (RT11) › PD-RT11-01: busca de competidor e importação de aluno marcam Já inscrito e desabilitam inscrição" classname="correcoes-elencos.spec.ts" time="1.485">
+<system-err>
+</system-err>
+</testcase>
+<testcase name="Correções de Equipes e Elencos (RT11) › PD-RT11-03: renomeia competidor na busca e exibe campos editáveis de camisa e posição" classname="correcoes-elencos.spec.ts" time="1.769">
+</testcase>
+<testcase name="Correções de Equipes e Elencos (RT11) › DF-RT11-02 e PD-RT11-02: copiar elenco escolhe edição pelo nome e copia apenas integrantes ativos" classname="correcoes-elencos.spec.ts" time="1.116">
+</testcase>
+</testsuite>
+<testsuite name="correcoes-escolinha.spec.ts" timestamp="2026-11-30T03:35:11.253Z" hostname="chromium" tests="11" failures="0" skipped="0" time="23.352" errors="0">
+<testcase name="Professores (RT02) › DF-RT02-02 e PD-RT02-02: CPF e contato formatados na lista/formulário e busca por CPF e usuário" classname="correcoes-escolinha.spec.ts" time="2.309">
+</testcase>
+<testcase name="Professores (RT02) › DF-RT02-01: excluir com busca ativa mantém a busca e não esvazia a lista ao limpar" classname="correcoes-escolinha.spec.ts" time="1.772">
+</testcase>
+<testcase name="Professores (RT02) › PD-RT02-03: bloqueio de exclusão exibe o detail retornado pela API" classname="correcoes-escolinha.spec.ts" time="1.653">
+</testcase>
+<testcase name="Turmas (RT03) › DF-RT03-02 e PD-RT03-02: trilha começa em Dashboard e horário invertido é bloqueado na tela" classname="correcoes-escolinha.spec.ts" time="2.393">
+</testcase>
+<testcase name="Turmas (RT03) › PD-RT03-01: diálogo de exclusão de turma mostra quantas matrículas e presenças serão apagadas" classname="correcoes-escolinha.spec.ts" time="1.532">
+</testcase>
+<testcase name="Modalidades (RT04) › DF-RT04-01, PD-RT04-02 e PD-RT04-03: erro duplicado da API, edição e bloqueio de exclusão" classname="correcoes-escolinha.spec.ts" time="2.835">
+</testcase>
+<testcase name="Matrículas (RT05) › PD-RT05-01: diálogo marca &quot;Já matriculado&quot; e desabilita a turma atual do aluno" classname="correcoes-escolinha.spec.ts" time="1.62">
+</testcase>
+<testcase name="Usuários (RT06) › PD-RT06-01 e PD-RT06-03: editar perfil e ocultar Excluir na própria conta" classname="correcoes-escolinha.spec.ts" time="1.921">
+</testcase>
+<testcase name="Usuários (RT06) › gestão de usuários é exclusiva do administrador: coordenador vê acesso restrito" classname="correcoes-escolinha.spec.ts" time="1.065">
+</testcase>
+<testcase name="Dashboard (RT07 e RT08) › DF-RT07-01, PD-RT07-01, PD-RT07-02 e PD-RT08-01: modal de competição, rótulo Modalidades, links de alunos e gráfico acessível" classname="correcoes-escolinha.spec.ts" time="2.908">
+</testcase>
+<testcase name="Dashboard (RT07 e RT08) › DF-RT07-02 e DF-RT07-03: professor não vê ações de cadastro e Fazer chamada abre aba Frequência" classname="correcoes-escolinha.spec.ts" time="3.344">
+</testcase>
+</testsuite>
+<testsuite name="correcoes-eventos.spec.ts" timestamp="2026-11-30T03:35:11.253Z" hostname="chromium" tests="3" failures="0" skipped="0" time="6.294" errors="0">
+<testcase name="Correções de Eventos (RT15) › DF-RT15-04, DF-RT15-05, DF-RT15-06 e PD-RT15-02: datas invertidas no campo, toast de sucesso, formulário limpo e nome duplicado no campo" classname="correcoes-eventos.spec.ts" time="1.579">
+</testcase>
+<testcase name="Correções de Eventos (RT15) › DF-RT15-06 e DF-RT15-07: criar edição, editar evento, editar edição do evento e arquivar" classname="correcoes-eventos.spec.ts" time="3.153">
+</testcase>
+<testcase name="Correções de Eventos (RT15) › DF-RT15-01, DF-RT15-02 e PD-RT15-01: vincular competição existente, listar com link, e excluir evento em cascata com prévia e confirmação pelo nome" classname="correcoes-eventos.spec.ts" time="1.562">
+</testcase>
+</testsuite>
+<testsuite name="correcoes-jogos.spec.ts" timestamp="2026-11-30T03:35:11.253Z" hostname="chromium" tests="4" failures="0" skipped="0" time="8.419" errors="0">
+<testcase name="jogos e súmula › gerar a tabela atualiza estado e chaveamento sem recarregar; números e siglas" classname="correcoes-jogos.spec.ts" time="1.459">
+</testcase>
+<testcase name="jogos e súmula › pênaltis só no mata-mata, erro antigo some e chaveamento recarrega após encerrar" classname="correcoes-jogos.spec.ts" time="2.897">
+</testcase>
+<testcase name="jogos e súmula › remover ocorrência pede confirmação e, em jogo reaberto, motivo; gol do placar simples sem 0&apos;" classname="correcoes-jogos.spec.ts" time="2.68">
+</testcase>
+<testcase name="jogos e súmula › edição cancelada esconde Agendar, Lançar placar e Reabrir" classname="correcoes-jogos.spec.ts" time="1.383">
+</testcase>
+</testsuite>
+<testsuite name="correcoes-portal.spec.ts" timestamp="2026-11-30T03:35:11.253Z" hostname="chromium" tests="5" failures="0" skipped="0" time="7.076" errors="0">
+<testcase name="Correções do portal público (RT16) › jogos ordenados grupos → semifinal → 3º lugar → final e card mostra Mata-mata concluído (DF-RT16-02, DF-RT16-03)" classname="correcoes-portal.spec.ts" time="1.801">
+</testcase>
+<testcase name="Correções do portal público (RT16) › card da home mostra contagem real de jogos em pontos corridos (DF-RT16-03)" classname="correcoes-portal.spec.ts" time="0.815">
+</testcase>
+<testcase name="Correções do portal público (RT16) › público não vê &quot;Rascunho&quot; e vê &quot;Em breve&quot; na home, competição e edição (DF-RT16-04)" classname="correcoes-portal.spec.ts" time="1.682">
+</testcase>
+<testcase name="Correções do portal público (RT16) › Não encontrado e Recurso descontinuado têm cabeçalho do portal e link funcional para Competições (DF-RT16-05)" classname="correcoes-portal.spec.ts" time="1.756">
+</testcase>
+<testcase name="Correções do portal público (RT16) › Chaveamento público mostra placar, pênaltis e descrições legíveis sem enum (DF-RT16-01, DF-RT16-06)" classname="correcoes-portal.spec.ts" time="1.022">
+</testcase>
+</testsuite>
+<testsuite name="correcoes-shell.spec.ts" timestamp="2026-11-30T03:35:11.253Z" hostname="chromium" tests="9" failures="0" skipped="0" time="8.64" errors="0">
+<testcase name="rota interna sem login vai para o login e volta para ela" classname="correcoes-shell.spec.ts" time="1.23">
+</testcase>
+<testcase name="redirect para fora do app é ignorado" classname="correcoes-shell.spec.ts" time="1.176">
+</testcase>
+<testcase name="com sessão › dois erros seguidos mostram uma única notificação" classname="correcoes-shell.spec.ts" time="0.669">
+</testcase>
+<testcase name="com sessão › fechar a notificação não fecha o diálogo aberto" classname="correcoes-shell.spec.ts" time="0.907">
+</testcase>
+<testcase name="com sessão › foco volta ao avatar ao fechar Alterar senha" classname="correcoes-shell.spec.ts" time="1.087">
+</testcase>
+<testcase name="troca obrigatória abre sem botão de fechar e a API também a exige" classname="correcoes-shell.spec.ts" time="1.122">
+</testcase>
+<testcase name="vitrine de componentes › confirmação por texto só libera com o texto exato" classname="correcoes-shell.spec.ts" time="0.875">
+</testcase>
+<testcase name="vitrine de componentes › abas sem rolagem vertical" classname="correcoes-shell.spec.ts" time="0.381">
+</testcase>
+<testcase name="coordenador não vê o item Usuários no menu" classname="correcoes-shell.spec.ts" time="1.193">
+</testcase>
+</testsuite>
+<testsuite name="disciplina.spec.ts" timestamp="2026-11-30T03:35:11.253Z" hostname="chromium" tests="4" failures="0" skipped="0" time="7.295" errors="0">
+<testcase name="Painel de Disciplina, Cumprimentos e Artilharia (Fatia 3 - Task 8) › Cenário 1: visualiza suspensões automáticas, controle de cartões e artilharia oficial" classname="disciplina.spec.ts" time="1.583">
+</testcase>
+<testcase name="Painel de Disciplina, Cumprimentos e Artilharia (Fatia 3 - Task 8) › Cenário 2: registra cumprimento de suspensão formal em partida finalizada posterior" classname="disciplina.spec.ts" time="2.048">
+</testcase>
+<testcase name="Painel de Disciplina, Cumprimentos e Artilharia (Fatia 3 - Task 8) › Cenário 3: cria suspensão manual e ajusta situação com justificativa obrigatória" classname="disciplina.spec.ts" time="2.078">
+</testcase>
+<testcase name="Painel de Disciplina, Cumprimentos e Artilharia (Fatia 3 - Task 8) › Cenário 4: destaca visualmente suspensão em estado EM_REVISAO e exibe botão Revisar" classname="disciplina.spec.ts" time="1.586">
+</testcase>
+</testsuite>
+<testsuite name="elencos.spec.ts" timestamp="2026-11-30T03:35:11.253Z" hostname="chromium" tests="6" failures="0" skipped="0" time="8.227" errors="0">
+<testcase name="Gestão de Elencos e Equipes › cadastra terceiro, importa aluno e inscreve no elenco" classname="elencos.spec.ts" time="2.221">
+<system-err>
+</system-err>
+</testcase>
+<testcase name="Gestão de Elencos e Equipes › importar o mesmo aluno duas vezes não duplica" classname="elencos.spec.ts" time="1.733">
+<system-err>
+</system-err>
+</testcase>
+<testcase name="Gestão de Elencos e Equipes › inscrever competidor já inscrito na edição mostra conflito" classname="elencos.spec.ts" time="0.95">
+</testcase>
+<testcase name="Gestão de Elencos e Equipes › copiar elenco da edição anterior cria inscrições novas" classname="elencos.spec.ts" time="1.111">
+</testcase>
+<testcase name="Gestão de Elencos e Equipes › camisa repetida é aceita com aviso, não bloqueio" classname="elencos.spec.ts" time="1.104">
+</testcase>
+<testcase name="Gestão de Elencos e Equipes › exclui equipe pelo menu &quot;⋯&quot; com confirmação (edição em rascunho)" classname="elencos.spec.ts" time="1.108">
+</testcase>
+</testsuite>
+<testsuite name="estrutura.spec.ts" timestamp="2026-11-30T03:35:11.253Z" hostname="chromium" tests="4" failures="0" skipped="0" time="4.533" errors="0">
+<testcase name="Estrutura da aplicação › sidebar recolhida persiste após recarregar" classname="estrutura.spec.ts" time="1.246">
+</testcase>
+<testcase name="Estrutura da aplicação › abaixo de 1024px o menu abre pelo botão ☰" classname="estrutura.spec.ts" time="0.936">
+</testcase>
+<testcase name="Estrutura da aplicação › trilha mostra Competições / &lt;nome&gt;" classname="estrutura.spec.ts" time="0.954">
+</testcase>
+<testcase name="Estrutura da aplicação › menu do usuário sai do sistema" classname="estrutura.spec.ts" time="1.397">
+</testcase>
+</testsuite>
+<testsuite name="exclusao.spec.ts" timestamp="2026-11-30T03:35:11.253Z" hostname="chromium" tests="1" failures="0" skipped="0" time="2.945" errors="0">
+<testcase name="excluir edição mantém a competição; excluir competição leva tudo" classname="exclusao.spec.ts" time="2.945">
+</testcase>
+</testsuite>
+<testsuite name="jogos.spec.ts" timestamp="2026-11-30T03:35:11.253Z" hostname="chromium" tests="2" failures="0" skipped="0" time="4.309" errors="0">
+<testcase name="Gestão de Partidas, Agendamento e Placar Simples (Fatia 2) › visualiza aba Jogos, gera tabela, agenda partida e lança placar simples" classname="jogos.spec.ts" time="2.266">
+</testcase>
+<testcase name="Gestão de Partidas, Agendamento e Placar Simples (Fatia 2) › registra resultado por W.O. atribuindo vitória regulamentar e testa filtros" classname="jogos.spec.ts" time="2.043">
+</testcase>
+</testsuite>
+<testsuite name="organizacao.spec.ts" timestamp="2026-11-30T03:35:11.253Z" hostname="chromium" tests="4" failures="0" skipped="0" time="5.323" errors="0">
+<testcase name="Organização de Eventos, Competições e Edições › cria competição independente e troca o formato descartando config incompatível" classname="organizacao.spec.ts" time="1.71">
+</testcase>
+<testcase name="Organização de Eventos, Competições e Edições › edição fora do período do evento mostra o erro do backend" classname="organizacao.spec.ts" time="1.625">
+</testcase>
+<testcase name="Organização de Eventos, Competições e Edições › visão geral mostra jogos realizados e pendência de jogos sem data" classname="organizacao.spec.ts" time="1.353">
+</testcase>
+<testcase name="Organização de Eventos, Competições e Edições › falha de carregamento mostra erro com tentar novamente" classname="organizacao.spec.ts" time="0.635">
+</testcase>
+</testsuite>
+<testsuite name="portal.spec.ts" timestamp="2026-11-30T03:35:11.253Z" hostname="chromium" tests="6" failures="0" skipped="0" time="17.055" errors="0">
+<testcase name="Portal público (Fatia 4) › visitante navega da vitrine até a edição publicada" classname="portal.spec.ts" time="1.197">
+</testcase>
+<testcase name="Portal público (Fatia 4) › edição não publicada mostra não encontrado" classname="portal.spec.ts" time="0.711">
+</testcase>
+<testcase name="Portal público (Fatia 4) › falha de rede mostra erro com tentar novamente e recupera" classname="portal.spec.ts" time="0.816">
+</testcase>
+<testcase name="Portal público (Fatia 4) › falha ao atualizar mantém os dados em tela e oferece nova tentativa" classname="portal.spec.ts" time="11.712">
+</testcase>
+<testcase name="Portal público (Fatia 4) › vitrine separa em andamento, próximas e encerradas" classname="portal.spec.ts" time="1.598">
+</testcase>
+<testcase name="Portal público (Fatia 4) › jogo em andamento aparece no topo com Ao vivo" classname="portal.spec.ts" time="1.021">
+</testcase>
+</testsuite>
+<testsuite name="sumula.spec.ts" timestamp="2026-11-30T03:35:11.253Z" hostname="chromium" tests="3" failures="0" skipped="0" time="3.919" errors="0">
+<testcase name="Fatia 3 — Súmula Detalhada, Reabertura Justificada e Desempate Manual › Cenário 1: Súmula Detalhada — gol com autor, gol contra para o adversário, 2º amarelo derivando expulsão e finalização" classname="sumula.spec.ts" time="1.67">
+</testcase>
+<testcase name="Fatia 3 — Súmula Detalhada, Reabertura Justificada e Desempate Manual › Cenário 2: Reabertura Justificada — bloqueio 409 quando jogo descendente iniciou e reabertura com justificativa" classname="sumula.spec.ts" time="1.09">
+</testcase>
+<testcase name="Fatia 3 — Súmula Detalhada, Reabertura Justificada e Desempate Manual › Cenário 3: Resolução manual de empate persistente na classificação com reordenação e justificativa" classname="sumula.spec.ts" time="1.159">
+</testcase>
+</testsuite>
+<testsuite name="tema.spec.ts" timestamp="2026-11-30T03:35:11.253Z" hostname="chromium" tests="4" failures="0" skipped="0" time="2.889" errors="0">
+<testcase name="Tema claro/escuro › primeira visita segue prefers-color-scheme" classname="tema.spec.ts" time="0.523">
+</testcase>
+<testcase name="Tema claro/escuro › troca manual persiste após recarregar" classname="tema.spec.ts" time="0.486">
+</testcase>
+<testcase name="Tema claro/escuro › tokens mudam com o tema" classname="tema.spec.ts" time="0.656">
+</testcase>
+<testcase name="Tema claro/escuro › alternar pelo botão persiste" classname="tema.spec.ts" time="1.224">
+</testcase>
+</testsuite>
+<testsuite name="ui.spec.ts" timestamp="2026-11-30T03:35:11.253Z" hostname="chromium" tests="13" failures="0" skipped="0" time="9.015" errors="0">
+<testcase name="Componentes de UI (vitrine /test-ui) › dialog tem nome acessível igual ao título" classname="ui.spec.ts" time="0.476">
+</testcase>
+<testcase name="Componentes de UI (vitrine /test-ui) › Esc fecha só o modal do topo" classname="ui.spec.ts" time="0.876">
+</testcase>
+<testcase name="Componentes de UI (vitrine /test-ui) › foco volta ao gatilho ao fechar" classname="ui.spec.ts" time="0.539">
+</testcase>
+<testcase name="Componentes de UI (vitrine /test-ui) › ConfirmDialog só libera com o texto exato" classname="ui.spec.ts" time="0.938">
+</testcase>
+<testcase name="Componentes de UI (vitrine /test-ui) › ConfirmDialog mostra erro do onConfirm dentro do modal" classname="ui.spec.ts" time="0.759">
+</testcase>
+<testcase name="Componentes de UI (vitrine /test-ui) › tabs navegam por seta e ativam com Enter" classname="ui.spec.ts" time="0.487">
+</testcase>
+<testcase name="Componentes de UI (vitrine /test-ui) › menu suspenso fecha ao escolher item" classname="ui.spec.ts" time="0.579">
+</testcase>
+<testcase name="Componentes de UI (vitrine /test-ui) › tabela larga rola dentro do card a 390px sem rolagem horizontal da página" classname="ui.spec.ts" time="0.539">
+</testcase>
+<testcase name="Componentes de UI (vitrine /test-ui) › modal fecha por clique fora e pelo botão ×" classname="ui.spec.ts" time="0.922">
+</testcase>
+<testcase name="Componentes de UI (vitrine /test-ui) › menu tem Excluir como último item, depois de um separador" classname="ui.spec.ts" time="0.502">
+</testcase>
+<testcase name="Componentes de UI (vitrine /test-ui) › ConfirmDialog fecha depois de confirmar com sucesso" classname="ui.spec.ts" time="0.842">
+</testcase>
+<testcase name="Componentes de UI (vitrine /test-ui) › tema escuro: elementos com as mesmas classes de token têm as mesmas cores" classname="ui.spec.ts" time="0.452">
+</testcase>
+<testcase name="Componentes de UI (vitrine /test-ui) › tema escuro em portal: Input e título do modal usam as cores dos tokens" classname="ui.spec.ts" time="1.104">
+</testcase>
+</testsuite>
+</testsuites>

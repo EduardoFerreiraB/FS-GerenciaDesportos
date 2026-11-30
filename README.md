@@ -96,15 +96,18 @@ Documents/            Deploy, migrações, design, roteiros de teste e documento
 
 4. **Crie as tabelas com o Alembic:**
    ```bash
-   alembic upgrade head
+   alembic -x descartar_competicoes_teste=sim upgrade head
    ```
    O schema é versionado exclusivamente pelo Alembic; nem a API nem os scripts criam tabelas sozinhos. Detalhes em [`Documents/database-migrations.md`](Documents/database-migrations.md).
+   > A opção `-x descartar_competicoes_teste=sim` é obrigatória na primeira vez: a revisão `20261015_0200` exige essa confirmação (ela descarta as tabelas esportivas antigas) e, sem ela, o comando para com `RuntimeError`. Em banco novo e vazio nada é apagado. Depois que o banco estiver na versão mais recente, as próximas atualizações podem usar só `alembic upgrade head`.
 
 5. **Crie o usuário administrador:**
    ```bash
    python create_admin.py
    ```
    > Se o `setup_local.py` tentou criar o admin antes do passo 4, ele falha por falta de tabelas — basta rodar este comando depois da migração.
+
+   > **Troca de senha obrigatória:** no primeiro login, o sistema pede uma nova senha para o administrador e bloqueia as demais telas até a troca. Na API, as rotas respondem `403` com `SENHA_TROCA_OBRIGATORIA` até a senha ser alterada.
 
 ### 🏃 Uso diário
 

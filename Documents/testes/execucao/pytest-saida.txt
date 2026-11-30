@@ -1,0 +1,158 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/eduardo/projects/FS-GerenciaDesportos
+configfile: pytest.ini
+testpaths: tests
+plugins: cov-7.1.0, asyncio-1.5.0, anyio-4.11.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 596 items
+
+tests/competicoes/test_agendamento_correcoes.py ......                   [  1%]
+tests/competicoes/test_chaveamento_correcoes.py ....                     [  1%]
+tests/competicoes/test_classificacao_correcoes.py ......                 [  2%]
+tests/competicoes/test_contratos_correcoes.py .......                    [  3%]
+tests/competicoes/test_contratos_infra.py .............................. [  8%]
+............................                                             [ 13%]
+tests/competicoes/test_disciplina_correcoes.py ...........               [ 15%]
+tests/competicoes/test_e2e_fatia1.py ....                                [ 16%]
+tests/competicoes/test_e2e_fatia2.py ...                                 [ 16%]
+tests/competicoes/test_e2e_fatia3.py ...                                 [ 17%]
+tests/competicoes/test_elencos.py .........................              [ 21%]
+tests/competicoes/test_elencos_correcoes.py .........                    [ 22%]
+tests/competicoes/test_eventos_correcoes.py .................            [ 25%]
+tests/competicoes/test_exclusao_cascata.py ............                  [ 27%]
+tests/competicoes/test_mensagens_acentuadas.py ......................... [ 31%]
+........................                                                 [ 35%]
+tests/competicoes/test_motor_avanco.py ............                      [ 37%]
+tests/competicoes/test_motor_chaveamento.py ..........................   [ 42%]
+tests/competicoes/test_motor_classificacao.py ............               [ 44%]
+tests/competicoes/test_motor_disciplina.py .........                     [ 45%]
+tests/competicoes/test_motor_sumula.py ................                  [ 48%]
+tests/competicoes/test_organizacao.py ...............................    [ 53%]
+tests/competicoes/test_preservacao.py ..............                     [ 56%]
+tests/competicoes/test_publico_allowlist.py ....                         [ 56%]
+tests/competicoes/test_publico_api.py .............                      [ 58%]
+tests/competicoes/test_revisao_estabilidade.py ............              [ 60%]
+tests/competicoes/test_schema.py .....................                   [ 64%]
+tests/competicoes/test_schema_fatia2.py ...............                  [ 66%]
+tests/competicoes/test_schema_fatia3.py ..........                       [ 68%]
+tests/competicoes/test_servico_ciclo_vida_desempate.py ........          [ 69%]
+tests/competicoes/test_servico_classificacao.py ..........               [ 71%]
+tests/competicoes/test_servico_disciplina.py .....                       [ 72%]
+tests/competicoes/test_servico_disputa.py .............                  [ 74%]
+tests/competicoes/test_servico_partidas.py .................             [ 77%]
+tests/competicoes/test_servico_sumula.py ...........                     [ 79%]
+tests/escolinha/test_alunos.py .                                         [ 79%]
+tests/escolinha/test_alunos_correcoes.py .........                       [ 81%]
+tests/escolinha/test_auth.py ..                                          [ 81%]
+tests/escolinha/test_auth_correcoes.py .....                             [ 82%]
+tests/escolinha/test_conftest_isolamento.py ..                           [ 82%]
+tests/escolinha/test_integration_fluxo1_auth.py .                        [ 82%]
+tests/escolinha/test_integration_fluxo2_alocacao.py .                    [ 82%]
+tests/escolinha/test_routers_all.py ........                             [ 84%]
+tests/escolinha/test_routers_coverage.py ...........                     [ 86%]
+tests/escolinha/test_security.py ...........                             [ 87%]
+tests/escolinha/test_unit_services.py .................................. [ 93%]
+.......                                                                  [ 94%]
+tests/escolinha/test_utils.py .....                                      [ 95%]
+tests/migracoes/test_harness_mysql.py .......s......                     [ 97%]
+tests/migracoes/test_remove_perfil_assistente.py ...                     [ 98%]
+tests/migracoes/test_schema_migrations.py .........                      [100%]
+
+- generated xml file: /home/eduardo/projects/FS-GerenciaDesportos/Documents/testes/execucao/pytest-junit.xml -
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.3-final-0 ________________
+
+Name                                                Stmts   Miss  Cover
+-----------------------------------------------------------------------
+app/__init__.py                                         0      0   100%
+app/competicoes/__init__.py                             0      0   100%
+app/competicoes/api/__init__.py                        11      0   100%
+app/competicoes/api/classificacao.py                   19      0   100%
+app/competicoes/api/disciplina.py                      28      2    93%
+app/competicoes/api/disputa.py                         25      0   100%
+app/competicoes/api/elencos.py                         49      0   100%
+app/competicoes/api/organizacao.py                     88      0   100%
+app/competicoes/api/partidas.py                        18      0   100%
+app/competicoes/api/publico.py                         33      0   100%
+app/competicoes/api/sumula.py                          38      0   100%
+app/competicoes/contratos/__init__.py                   0      0   100%
+app/competicoes/contratos/classificacao.py             43      0   100%
+app/competicoes/contratos/comuns.py                    26      0   100%
+app/competicoes/contratos/configuracao.py              61      0   100%
+app/competicoes/contratos/disciplina.py                85      0   100%
+app/competicoes/contratos/disputa.py                   66      0   100%
+app/competicoes/contratos/elencos.py                   77      1    99%
+app/competicoes/contratos/organizacao.py              111      0   100%
+app/competicoes/contratos/partidas.py                  49      0   100%
+app/competicoes/contratos/publico.py                  134      0   100%
+app/competicoes/contratos/sumula.py                    64      0   100%
+app/competicoes/erros.py                               83      0   100%
+app/competicoes/infra.py                               38      0   100%
+app/competicoes/modelos/__init__.py                     8      0   100%
+app/competicoes/modelos/disciplina.py                  55      0   100%
+app/competicoes/modelos/disputa.py                     47      0   100%
+app/competicoes/modelos/operacao.py                    25      0   100%
+app/competicoes/modelos/organizacao.py                 57      0   100%
+app/competicoes/modelos/partidas.py                    52      0   100%
+app/competicoes/modelos/pessoas.py                     45      0   100%
+app/competicoes/servicos/__init__.py                    0      0   100%
+app/competicoes/servicos/chave.py                      59      4    93%
+app/competicoes/servicos/classificacao.py             227     25    89%
+app/competicoes/servicos/disciplina.py                283     29    90%
+app/competicoes/servicos/disputa.py                   275     10    96%
+app/competicoes/servicos/elencos.py                   225     19    92%
+app/competicoes/servicos/exclusao.py                   62      0   100%
+app/competicoes/servicos/motores/__init__.py            0      0   100%
+app/competicoes/servicos/motores/avanco.py             97      5    95%
+app/competicoes/servicos/motores/chaveamento.py       174     14    92%
+app/competicoes/servicos/motores/classificacao.py     203     13    94%
+app/competicoes/servicos/motores/disciplina.py        195     15    92%
+app/competicoes/servicos/motores/sumula.py            201      4    98%
+app/competicoes/servicos/numeracao.py                  20      0   100%
+app/competicoes/servicos/organizacao.py               479     49    90%
+app/competicoes/servicos/partidas.py                  255     32    87%
+app/competicoes/servicos/publico.py                   120      3    98%
+app/competicoes/servicos/sumula.py                    268     34    87%
+app/database.py                                        17      0   100%
+app/main.py                                            46      0   100%
+app/models.py                                         126      0   100%
+app/routers/alunos.py                                 214     15    93%
+app/routers/arbitros.py                                33      0   100%
+app/routers/atletas.py                                 50     12    76%
+app/routers/auth.py                                    88      0   100%
+app/routers/locais.py                                  33      0   100%
+app/routers/matriculas.py                              55      0   100%
+app/routers/modalidades.py                             41      0   100%
+app/routers/presencas.py                               19      0   100%
+app/routers/professores.py                             69      0   100%
+app/routers/turmas.py                                  87      0   100%
+app/schemas.py                                        237      0   100%
+app/security.py                                        72      1    99%
+app/services/alunos.py                                 88      2    98%
+app/services/arbitros.py                               29      0   100%
+app/services/atletas.py                                36      0   100%
+app/services/locais.py                                 28      0   100%
+app/services/matriculas.py                             39      0   100%
+app/services/modalidades.py                            34      0   100%
+app/services/presencas.py                              30      0   100%
+app/services/professores.py                            45      0   100%
+app/services/turmas.py                                 96      1    99%
+app/utils.py                                           64      1    98%
+-----------------------------------------------------------------------
+TOTAL                                                6254    291    95%
+Coverage JSON written to file /home/eduardo/projects/FS-GerenciaDesportos/Documents/testes/execucao/cobertura.json
+============================= slowest 10 durations =============================
+1.88s call     tests/escolinha/test_integration_fluxo1_auth.py::test_integration_flow_auth
+1.69s call     tests/escolinha/test_routers_coverage.py::test_alunos_coverage
+1.66s call     tests/escolinha/test_routers_all.py::test_auth_routes
+1.62s call     tests/escolinha/test_routers_coverage.py::test_matriculas_coverage
+1.47s call     tests/escolinha/test_routers_coverage.py::test_auth_coverage
+1.32s call     tests/escolinha/test_routers_coverage.py::test_turmas_coverage
+1.29s call     tests/escolinha/test_routers_coverage.py::test_professores_coverage
+1.27s call     tests/escolinha/test_auth_correcoes.py::test_gestao_de_usuarios_exclusiva_do_admin
+1.22s call     tests/escolinha/test_routers_coverage.py::test_extra_routers_coverage
+1.06s call     tests/escolinha/test_auth_correcoes.py::test_admin_gerencia_todos_os_perfis
+=========================== short test summary info ============================
+SKIPPED [1] tests/migracoes/test_harness_mysql.py:70: defina HARNESS_MYSQL_URL (servidor MySQL/TiDB sem nome de banco)
+================== 595 passed, 1 skipped in 84.74s (0:01:24) ===================
